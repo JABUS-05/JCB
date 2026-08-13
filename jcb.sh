@@ -9,6 +9,7 @@ BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$BASE_DIR/lib/colors.sh"
 source "$BASE_DIR/lib/functions.sh"
 source "$BASE_DIR/lib/menu.sh"
+source "$BASE_DIR/modules/connectivity.sh"
 
 # Start JCB
 while true; do
@@ -17,9 +18,9 @@ while true; do
 
     case "$choice" in
         1)
-            print_info "Connectivity diagnostics coming soon."
-            pause
-            ;;
+    	     connectivity_diagnostics
+    	    ;;
+   
         2)
             print_info "VLAN diagnostics coming soon."
             pause
