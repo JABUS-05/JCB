@@ -12,6 +12,7 @@ source "$BASE_DIR/lib/menu.sh"
 source "$BASE_DIR/lib/ui.sh"
 source "$BASE_DIR/modules/connectivity.sh"
 source "$BASE_DIR/modules/interface.sh"
+source "$BASE_DIR/modules/vlan.sh"
 
 # Start JCB
 while true; do
@@ -22,11 +23,9 @@ while true; do
         1)
     	     connectivity_diagnostics
     	    ;;
-   
-        2)
-            info "VLAN diagnostics coming soon."
-            pause
-            ;;
+	2)
+    		vlan_diagnostics
+    		;;
         3)
             info "DHCP diagnostics coming soon."
             pause
@@ -48,9 +47,14 @@ while true; do
             interface_diagnosis
             pause
             ;;
-        0)
+        0)  
+		for i in {1..8};do
+		echo -n "." 
+		sleep 0.4
+		done
             echo
             info "Exiting JCB..."
+	
             exit 0
             ;;
         *)
