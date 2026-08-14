@@ -9,7 +9,9 @@ BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$BASE_DIR/lib/colors.sh"
 source "$BASE_DIR/lib/functions.sh"
 source "$BASE_DIR/lib/menu.sh"
+source "$BASE_DIR/lib/ui.sh"
 source "$BASE_DIR/modules/connectivity.sh"
+source "$BASE_DIR/modules/interface.sh"
 
 # Start JCB
 while true; do
@@ -22,32 +24,37 @@ while true; do
     	    ;;
    
         2)
-            print_info "VLAN diagnostics coming soon."
+            info "VLAN diagnostics coming soon."
             pause
             ;;
         3)
-            print_info "DHCP diagnostics coming soon."
+            info "DHCP diagnostics coming soon."
             pause
             ;;
         4)
-            print_info "OSPF diagnostics coming soon."
+            info "OSPF diagnostics coming soon."
             pause
             ;;
         5)
-            print_info "NAT diagnostics coming soon."
+            info "NAT diagnostics coming soon."
             pause
             ;;
         6)
-            print_info "ACL diagnostics coming soon."
+            info "ACL diagnostics coming soon."
+            pause
+            ;;
+
+	7)
+            interface_diagnosis
             pause
             ;;
         0)
             echo
-            print_info "Exiting JCB..."
+            info "Exiting JCB..."
             exit 0
             ;;
         *)
-            print_error "Invalid option."
+            error "Invalid option."
             pause
             ;;
     esac

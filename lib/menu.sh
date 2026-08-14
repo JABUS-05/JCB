@@ -11,7 +11,7 @@ show_menu() {
     echo "  4. OSPF Diagnostics"
     echo "  5. NAT Diagnostics"
     echo "  6. ACL Diagnostics"
-    echo
+    echo "  7. Interface Diagnostics"
     echo "  0. Exit"
     echo
 }

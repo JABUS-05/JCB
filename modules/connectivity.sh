@@ -9,29 +9,54 @@ connectivity_diagnostics() {
     echo "============================"
     echo
 
-    read -rp "Enter target IP or hostname: " target
+    INTERFACE=$(ip route | awk '/default/ {print $5}' | head -n1)
+GATEWAY=$(ip route | awk '/default/ {print $3}' | head -n1)
 
-    if [[ -z "$target" ]]; then
-        print_error "No target provided."
-        pause
-        return
-    fi
+if [[ -z "$INTERFACE" ]]; then
+    error "No active network interface found."
+    pause
+    return
+fi
+
+if [[ -z "$GATEWAY" ]]; then
+    error "No default gateway found."
+    pause
+    return
+fi
 
     echo
-    print_info "Testing connectivity to $target..."
+    info "Interface       : $INTERFACE"
+info "Default Gateway : $GATEWAY"
+echo
+info "Testing gateway connectivity..."
     echo
 
-    if ping -c 4 -W 2 "$target" > /tmp/jcb_ping_result 2>&1; then
-        print_success "Host is reachable."
+    if ping -c 4 -W 2 "$GATEWAY" > /tmp/jcb_ping_result 2>&1; then
+        success "Host is reachable."
     else
-        print_error "Host is unreachable."
+        error "Host is unreachable."
     fi
 
     echo
-    echo "Ping results:"
+    echo "Gateway Ping results:"
     cat /tmp/jcb_ping_result
 
     rm -f /tmp/jcb_ping_result
 
-    pause
+echo
+info "Testing DNS resolution..."
+
+if resolvectl query google.com > /tmp/jcb_dns_result 2>&1; then
+    success "DNS resolution is working."
+else
+    error "DNS resolution failed."
+fi
+
+echo
+echo "DNS Results:"
+cat /tmp/jcb_dns_result
+rm -f /tmp/jcb_dns_result
+
+pause
 }
+

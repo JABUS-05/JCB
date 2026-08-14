@@ -20,18 +20,41 @@ print_header() {
     echo -e "${RESET}"
 }
 
-print_success() {
-    echo -e "${GREEN}[+] $1${RESET}"
+success() {
+    echo -e "${GREEN}✓${RESET} $@"
 }
 
-print_warning() {
-    echo -e "${YELLOW}[!] $1${RESET}"
+error() {
+    echo -e "${RED}✗${RESET} $@"
 }
 
-print_error() {
-    echo -e "${RED}[-] $1${RESET}"
+warning() {
+    echo -e "${YELLOW}!${RESET} $@"
 }
 
-print_info() {
-    echo -e "${BLUE}[i] $1${RESET}"
+info() {
+    echo -e "${BLUE}i${RESET} $@"
+}
+
+info_field() {
+    printf "${BLUE}ℹ %-20s${RESET} : %s\n" "$1" "$2"
+}
+
+success_field() {
+    printf "${GREEN}✓ %-20s${RESET} : %s\n" "$1" "$2"
+}
+
+error_field() {
+    printf "${RED}✗ %-20s${RESET} : %s\n" "$1" "$2"
+}
+status_field() {
+    local LABEL="$1"
+    local VALUE="$2"
+    local GOOD="$3"
+
+    if [ "$VALUE" = "$GOOD" ]; then
+        success_field "$LABEL" "$VALUE"
+    else
+        error_field "$LABEL" "$VALUE"
+    fi
 }
