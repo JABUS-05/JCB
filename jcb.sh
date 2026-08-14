@@ -13,7 +13,7 @@ source "$BASE_DIR/lib/ui.sh"
 source "$BASE_DIR/modules/connectivity.sh"
 source "$BASE_DIR/modules/interface.sh"
 source "$BASE_DIR/modules/vlan.sh"
-
+source "$BASE_DIR/modules/health.sh"
 # Start JCB
 while true; do
     show_menu
@@ -45,6 +45,10 @@ while true; do
 
 	7)
             interface_diagnosis
+            pause
+            ;;
+        8)
+            health_report
             pause
             ;;
         0)  
