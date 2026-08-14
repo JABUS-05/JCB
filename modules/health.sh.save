@@ -1,0 +1,16 @@
+#!/bin/bash
+
+health_report() {
+
+    module_header "Network Health Report"
+
+    section "Connectivity"
+
+    if ping -4 -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; then
+        success_field "IPv4 Internet" "PASS"
+    else
+        error_field "IPv4 Internet" "FAIL"
+    fi
+
+    divider
+}
