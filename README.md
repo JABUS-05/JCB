@@ -2,7 +2,7 @@
 
 A modular Bash-based network troubleshooting toolkit designed to help network engineers diagnose, verify, and troubleshoot network infrastructure quickly from the terminal.
 
-JCB is being developed as both a practical network engineering tool and a learning project for understanding Bash scripting, Linux networking, troubleshooting, and modular software development.
+JCB is being developed as both a practical network engineering tool and a learning project for understanding Bash scripting, Linux, networking, troubleshooting, and modular software development.
 
 ## Features
 
