@@ -10,10 +10,14 @@ source "$BASE_DIR/lib/colors.sh"
 source "$BASE_DIR/lib/functions.sh"
 source "$BASE_DIR/lib/menu.sh"
 source "$BASE_DIR/lib/ui.sh"
+source "$BASE_DIR/lib/mode.sh"
 source "$BASE_DIR/modules/connectivity.sh"
 source "$BASE_DIR/modules/interface.sh"
 source "$BASE_DIR/modules/vlan.sh"
 source "$BASE_DIR/modules/health.sh"
+# Select JCB operating mode
+select_mode
+
 # Start JCB
 while true; do
     show_menu

@@ -5,6 +5,13 @@
 show_menu() {
     print_header
 
+    if [[ "$JCB_MODE" == "teacher" ]]; then
+        echo -e "${YELLOW}  Mode: TEACHER${RESET}"
+    elif [[ "$JCB_MODE" == "field" ]]; then
+        echo -e "${GREEN}  Mode: FIELD${RESET}"
+    fi
+
+    echo
     echo "  1. Connectivity Diagnostics"
     echo "  2. VLAN Diagnostics"
     echo "  3. DHCP Diagnostics"
@@ -20,4 +27,3 @@ show_menu() {
 get_menu_choice() {
     read -rp "Select an option: " choice
 }
-
