@@ -116,7 +116,24 @@ fi
 echo
 info "Testing DNS resolution..."
 
-if resolvectl query google.com > /tmp/jcb_dns_result 2>&1; then
+DNS_RESULT=""
+
+if command -v resolvectl >/dev/null 2>&1; then
+    DNS_RESULT=$(resolvectl query google.com 2>&1)
+elif command -v getent >/dev/null 2>&1; then
+    DNS_RESULT=$(getent hosts google.com 2>&1)
+elif command -v nslookup >/dev/null 2>&1; then
+    DNS_RESULT=$(nslookup google.com 2>&1)
+elif command -v ping >/dev/null 2>&1; then
+    DNS_RESULT=$(ping -c 1 -W 2 google.com 2>&1)
+else
+    DNS_RESULT="No supported DNS diagnostic tool found."
+fi
+
+if [[ "$DNS_RESULT" != "No supported DNS diagnostic tool found." ]] &&
+   [[ "$DNS_RESULT" != *"Name or service not known"* ]] &&
+   [[ "$DNS_RESULT" != *"Temporary failure in name resolution"* ]] &&
+   [[ "$DNS_RESULT" != *"NXDOMAIN"* ]]; then
     success "DNS resolution is working."
 else
     error "DNS resolution failed."
@@ -124,9 +141,7 @@ fi
 
 echo
 echo "DNS Results:"
-cat /tmp/jcb_dns_result
-rm -f /tmp/jcb_dns_result
-
+echo "$DNS_RESULT"
 if [[ "$JCB_MODE" == "teacher" ]]; then
     teacher_interface_explanation "$INTERFACE"
     teacher_gateway_explanation "$GATEWAY"
