@@ -38,16 +38,16 @@ fi
 
     info_field "Interface" "$INTERFACE"
     info_field "Interface Type" "$TYPE"
-
-STATE=$(cat /sys/class/net/$INTERFACE/operstate)
+STATE=$(ip -o link show "$INTERFACE" | sed -n 's/.*state \([A-Z]*\).*/\1/p' | tr '[:upper:]' '[:lower:]')
 IPV4=$(ip -4 addr show "$INTERFACE" | awk '/inet / {print $2}')
 status_field "Status" "${STATE^^}" "UP"
 
-if [ -f "/sys/class/net/$INTERFACE/carrier" ]; then
-    CARRIER=$(cat "/sys/class/net/$INTERFACE/carrier")
+if [[ "$STATE" == "up" ]]; then
+    CARRIER=1
 else
     CARRIER=0
 fi
+
 if [ "$CARRIER" = "1" ]; then
     if [ "$TYPE" = "Wireless" ]; then
     success_field "Connection" "Connected"
@@ -58,8 +58,7 @@ else
     error_field "Link : Disconnected"
 fi
 
-
-MAC=$(cat /sys/class/net/$INTERFACE/address)
+MAC=$(ip link show "$INTERFACE" | awk '/link\/ether/ {print $2}')
 info_field "MAC Address" "$MAC"
 
 IPV4=$(ip -4 addr show "$INTERFACE" | awk '/inet / {print $2}')
@@ -68,7 +67,7 @@ info_field "IPv4 Address" "$IPV4"
 GATEWAY=$(ip route | awk '/default/ {print $3}' | head -n1)
 info_field "Default Gateway" "$GATEWAY"
 
-MTU=$(cat /sys/class/net/$INTERFACE/mtu)
+MTU=$(ip link show "$INTERFACE" | awk '/mtu/ {for(i=1;i<=NF;i++) if($i=="mtu") print $(i+1)}')
 info_field "MTU" "$MTU"
 divider
 section "Health Summary"
