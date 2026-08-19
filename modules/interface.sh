@@ -11,22 +11,26 @@ interface_diagnosis() {
     # Detect the primary network interface
 INTERFACE=$(ip route | awk '/^default/ {print $5; exit}')
 
-# Android/Termux may not expose a default route.
-# Fall back to an active interface with an IPv4 address.
+# Android/Termux may not expose a default route
 if [ -z "$INTERFACE" ]; then
-    INTERFACE=$(ip -o -4 addr show up scope global | awk '$2 != "lo" {print $2; exit}')
+    INTERFACE=$(ip -o -4 addr show up scope global |
+        awk '$2 != "lo" {print $2; exit}')
 fi
-if [[ "$INTERFACE" == wl* ]]; then
+
+# Stop if no usable interface was found
+if [ -z "$INTERFACE" ]; then
+    echo "❌ No active network interface found."
+    return
+fi
+
+# Identify interface type
+if [[ "$INTERFACE" == wl* || "$INTERFACE" == wlan* ]]; then
     TYPE="Wireless"
-elif [[ "$INTERFACE" == en* ]]; then
+elif [[ "$INTERFACE" == en* || "$INTERFACE" == eth* ]]; then
     TYPE="Ethernet"
 else
-    TYPE="Unknown"
+    TYPE="Other"
 fi
-    if [ -z "$INTERFACE" ]; then
-        echo "❌ No active network interface found."
-        return
-    fi
 
   module_header "Interface Diagnostics"
  
